@@ -43,31 +43,32 @@ class Order(db.Model):
 DEFAULT_PRODUCTS = [
     {
         "id": "B001",
-        "name": "Leather Handbag",
+        "name": "laptop",
         "price": 1200,
         "stock": 10,
-        "image": "images/leather_handbag.jpg",
+        "image": "images/laptop.jpg",
     },
     {
         "id": "B002",
-        "name": "School Backpack",
+        "name": "station charger",
         "price": 850,
         "stock": 15,
-        "image": "images/school_backpack.jpg",
+        "image": "images/station charger.jpg",
+        # 
     },
     {
         "id": "B003",
-        "name": "Sling Bag",
+        "name": "headphone",
         "price": 650,
         "stock": 20,
-        "image": "images/sling_bag.jpg",
+        "image": "images/headphone.jpg",
     },
     {
         "id": "B004",
-        "name": "Travel Bag",
+        "name": "keyboard",
         "price": 1800,
         "stock": 8,
-        "image": "images/travel_bag.jpg",
+        "image": "images/keyboard.jpg",
     },
 ]
 
