@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Edit - BagStore</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f0e8;
+            color: #2d2420;
+        }
+
+        .navbar {
+            background: #2d2420;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background: #d7a85b;
+            color: #2d2420;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: white;
+            min-width: 160px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .dropdown-content a {
+            color: #2d2420;
+            padding: 13px 16px;
+            text-decoration: none;
+            display: block;
+            font-weight: bold;
+        }
+
+        .dropdown-content a:hover {
+            background: #f7f0e8;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 25px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #7a6b61;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #5d5047;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 13px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #d7a85b;
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 15px;
+            background: #2d2420;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .main-btn:hover {
+            background: #161110;
+        }
+
+        .message {
+            display: none;
+            padding: 14px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #dff5e5;
+            color: #176b2c;
+        }
+
+        .error {
+            background: #ffe1e1;
+            color: #b91c1c;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .product-card {
+            background: #faf4ec;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            background: #ddd;
+        }
+
+        .product-info {
+            padding: 16px;
+        }
+
+        .product-id {
+            color: #b08342;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .stock {
+            margin-top: 6px;
+            color: #176b2c;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #2d2420;
+            color: white;
+            margin-top: 45px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">BagStore Admin</div>
+
+    <div class="nav-right">
+        <a href="/" class="nav-link">Home</a>
+
+        <div class="dropdown">
+            <button class="dropbtn">Admin ▾</button>
+            <div class="dropdown-content">
+                <a href="/admin">Admin Edit</a>
+                <a href="/">Shop Page</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="panel">
+        <h1>Admin Edit</h1>
+        <p class="subtitle">
+            Update product price, add stock, or change product image.
+        </p>
+
+        <div id="message" class="message"></div>
+
+        <div class="form-group">
+            <label>PRODUCT</label>
+            <select id="admin_product_id">
+                <option value="">Select product</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>NEW PRICE</label>
+            <input type="number" id="new_price" placeholder="NEW PRICE">
+        </div>
+
+        <div class="form-group">
+            <label>ADD STOCK</label>
+            <input type="number" id="add_stock" placeholder="ADD STOCK">
+        </div>
+
+        <div class="form-group">
+            <label>NEW IMAGE PATH</label>
+            <input type="text" id="new_image" placeholder="images/leather_handbag.jpg">
+        </div>
+
+        <button class="main-btn" onclick="updateProduct()">Update Product</button>
+    </div>
+
+    <div class="panel">
+        <h2>Product List</h2>
+        <p class="subtitle">Current product information from the database.</p>
+
+        <div class="products" id="productList"></div>
+    </div>
+</div>
+
+<footer>
+    © 2026 BagStore Admin Page
+</footer>
+
+<script>
+    const API_URL = "";
+
+    function imagePath(image) {
+        if (!image) {
+            return "/static/images/leather_handbag.jpg";
+        }
+
+        if (image.startsWith("http")) {
+            return image;
+        }
+
+        if (image.startsWith("/static/")) {
+            return image;
+        }
+
+        return "/static/" + image;
+    }
+
+    function showMessage(text, type) {
+        const messageBox = document.getElementById("message");
+
+        messageBox.innerText = text;
+        messageBox.className = "message " + type;
+        messageBox.style.display = "block";
+
+        setTimeout(() => {
+            messageBox.style.display = "none";
+        }, 3000);
+    }
+
+    async function loadProducts() {
+        try {
+            const response = await fetch(`${API_URL}/products`);
+            const products = await response.json();
+
+            const productList = document.getElementById("productList");
+            const adminSelect = document.getElementById("admin_product_id");
+
+            productList.innerHTML = "";
+            adminSelect.innerHTML = `<option value="">Select product</option>`;
+
+            products.forEach(product => {
+                productList.innerHTML += `
+                    <div class="product-card">
+                        <img src="${imagePath(product.image)}" alt="${product.name}">
+
+                        <div class="product-info">
+                            <div class="product-id">${product.id}</div>
+                            <div class="product-name">${product.name}</div>
+                            <div class="price">₱${Number(product.price).toLocaleString(undefined, {minimumFractionDigits: 2})}</div>
+                            <div class="stock">Stock: ${product.stock}</div>
+                        </div>
+                    </div>
+                `;
+
+                adminSelect.innerHTML += `
+                    <option value="${product.id}">
+                        ${product.id} - ${product.name}
+                    </option>
+                `;
+            });
+
+        } catch (error) {
+            showMessage("Unable to load products. Make sure app.py is running.", "error");
+        }
+    }
+
+    async function updateProduct() {
+        const product_id = document.getElementById("admin_product_id").value;
+        const new_price = document.getElementById("new_price").value;
+        const add_stock = document.getElementById("add_stock").value;
+        const new_image = document.getElementById("new_image").value;
+
+        if (!product_id) {
+            showMessage("Please select a product to update.", "error");
+            return;
+        }
+
+        const response = await fetch(`${API_URL}/admin/update`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                product_id: product_id,
+                new_price: new_price,
+                add_stock: add_stock,
+                new_image: new_image
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.status === "success") {
+            showMessage(result.message, "success");
+
+            document.getElementById("new_price").value = "";
+            document.getElementById("add_stock").value = "";
+            document.getElementById("new_image").value = "";
+
+            loadProducts();
+        } else {
+            showMessage(result.message, "error");
+        }
+    }
+
+    loadProducts();
+</script>
+
+</body>
+</html>

@@ -1,7 +1,7 @@
 import os
 from datetime import datetime
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
 from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
 
@@ -10,8 +10,11 @@ CORS(app)
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///bagstore.db")
 
-if DATABASE_URL.startswith("mysql://"):
-    DATABASE_URL = DATABASE_URL.replace("mysql://", "mysql+pymysql://", 1)
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg2://", 1)
+
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -86,10 +89,12 @@ def seed_products():
 
 @app.route("/")
 def home():
-    return jsonify({
-        "status": "success",
-        "message": "Bag Store Backend is running"
-    })
+    return render_template("index.html")
+
+
+@app.route("/admin")
+def admin_page():
+    return render_template("admin.html")
 
 
 @app.route("/products", methods=["GET"])
@@ -174,7 +179,6 @@ def place_order():
         }), 400
 
     total_amount = product.price * quantity
-
     product.stock -= quantity
 
     order = Order(
@@ -212,7 +216,7 @@ def admin_update():
     if not product:
         return jsonify({
             "status": "error",
-            "message": "Item not found"
+            "message": "Product not found"
         }), 404
 
     try:
@@ -229,7 +233,7 @@ def admin_update():
 
         return jsonify({
             "status": "success",
-            "message": f"Updated {product.name}!"
+            "message": f"Updated {product.name} successfully!"
         }), 200
 
     except Exception as e:
@@ -241,45 +245,6 @@ def admin_update():
         }), 500
 
 
-@app.route("/admin/set-stock", methods=["POST"])
-def admin_set_stock():
-    data = request.get_json()
-
-    if not data:
-        return jsonify({
-            "status": "error",
-            "message": "No data received"
-        }), 400
-
-    product_id = data.get("product_id")
-    new_stock = data.get("new_stock")
-
-    product = db.session.get(Product, product_id)
-
-    if not product:
-        return jsonify({
-            "status": "error",
-            "message": "Product not found"
-        }), 404
-
-    try:
-        product.stock = int(new_stock)
-        db.session.commit()
-
-        return jsonify({
-            "status": "success",
-            "message": f"Stock updated for {product.name}"
-        })
-
-    except Exception as e:
-        db.session.rollback()
-
-        return jsonify({
-            "status": "error",
-            "message": str(e)
-        }), 500
-
-
 with app.app_context():
     db.create_all()
     seed_products()
@@ -288,4 +253,3 @@ with app.app_context():
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=True)
-    # 
