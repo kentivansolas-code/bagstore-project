@@ -1,0 +1,7 @@
+flask
+flask-cors
+sqlalchemy
+flask-sqlalchemy
+pymysql
+gunicorn
+cryptography
